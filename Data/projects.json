@@ -32,6 +32,8 @@
       "pressUrl": "https://alcorconhoy.com/el-i-hackathon-de-alcorcon-deja-grandes-ideas-para-transformar-la-ciudad",
       "pressLabel": "Leer la noticia en AlcorcónHoy",
       "photoUrl": "/images/hackathon-primer-premio.jpg",
+      "prototypeUrl": "/images/conecta-prototipo.jpg",
+      "prototypeAlt": "Prototipo de la app Conecta en Figma: listado de eventos y pantalla de inicio de sesión.",
       "photoCaption": "Entrega del primer premio del I Hackathon de Alcorcón al equipo Conecta.",
       "demoUrl": "https://conecta.lausnchez.es",
       "demoLabel": "Visitar la web de Conecta",

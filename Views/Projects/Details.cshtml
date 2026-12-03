@@ -119,6 +119,16 @@
         }
     </section>
 
+    @if (!string.IsNullOrWhiteSpace(cs.PrototypeUrl))
+    {
+        <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Prototipo en Figma</h2>
+            <figure class="@card overflow-hidden">
+                <img src="@cs.PrototypeUrl" alt="@cs.PrototypeAlt" loading="lazy" class="w-full object-cover" />
+            </figure>
+        </section>
+    }
+
     @if (cs.Gallery.Count > 0)
     {
         <section class="flex flex-col gap-gutter-md">

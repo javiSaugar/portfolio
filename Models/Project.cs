@@ -47,6 +47,8 @@ public class CaseStudy
     public string? PressLabel { get; set; }
     public string? PhotoUrl { get; set; }
     public string? PhotoCaption { get; set; }
+    public string? PrototypeUrl { get; set; }
+    public string? PrototypeAlt { get; set; }
     public List<GalleryImage> Gallery { get; set; } = [];
 }
 
