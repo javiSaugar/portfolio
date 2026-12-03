@@ -35,11 +35,11 @@ Todo está en `Data/projects.json`. Cada proyecto:
 | `featured` | `true` para que salga como destacado bajo el hero. |
 | `case` | Opcional. Si existe, la tarjeta enlaza a una página de caso de estudio. |
 
-> **Revisa el contenido.** Algunos textos vienen del diseño y son de ejemplo: los proyectos Portal Académico DAM, SyncFlow .NET y AprobarYa, y los detalles técnicos del caso Alcorcón Conecta (duración, arquitectura, código). Sustitúyelos por los reales.
+> **Revisa el contenido.** Conecta y Red de Ayuda Sierra Oeste usan datos verificables (fotos, noticia de AlcorcónHoy y publicación de Instagram). Portal Académico DAM y SyncFlow .NET siguen siendo ejemplos del diseño: sustitúyelos por proyectos reales o bórralos.
 
 ## Imágenes
 
-Las imágenes de Alcorcón Conecta, SyncFlow, AprobarYa y tu retrato apuntan a las URLs del diseño (`googleusercontent.com`), que pueden caducar. Descárgalas, guárdalas en `wwwroot/images/` y cambia las rutas en `Data/projects.json` y en `Views/Home/Index.cshtml` (retrato).
+Las fotos de Javier, de Conecta y del premio están en `wwwroot/images/`. La imagen de SyncFlow sigue apuntando a una URL del diseño (`googleusercontent.com`) que puede caducar: sustitúyela o quita el proyecto.
 
 ## CV
 

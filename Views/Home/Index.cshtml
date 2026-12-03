@@ -3,7 +3,7 @@
 @{
     ViewData["Description"] = "Javier Saugar, desarrollador Power Platform y C# .NET en Minsait (Madrid). Mira mis proyectos, mi stack y cómo contactarme.";
 
-    const string HeroImage = "https://lh3.googleusercontent.com/aida/ALJJyrCKAF5f5Ekn3_FSOXvLSgr8gSs_o3VTNCkuJLa5AktbEkwjuz-xgCJDauAC1vYWJFFT5l6Y-M0qrCooPp6zgwBHy-5pN5EwW1fKddr3N7cKuk3WBNCF235YveqI02_CW42YSOfVc1ovCT2MmFHLLNYVG9QKHi59259vUKaoVGxU03GhxGzxob3c-mY98zCZsVxnbCkCWhEjTzCyQuTjL_bmfnqGpxNytEXN_dxaVtdw6hCiqp-p";
+    const string HeroImage = "/images/javier.jpg";
 
     var hasCv = System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath, "cv", "CV_Javier_Saugar.pdf"));
     var status = TempData["ContactStatus"] as string;
@@ -103,7 +103,7 @@
 
         <div class="lg:col-span-4 flex justify-center lg:justify-end">
             <div class="relative w-72 h-72 rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                <img src="@HeroImage" alt="Retrato de Javier Saugar, desarrollador Power Platform y C# .NET" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                <img src="@HeroImage" alt="Retrato de Javier Saugar, desarrollador Power Platform y C# .NET" class="w-full h-full object-cover object-[50%_30%]" />
                 <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-md bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
                     <span class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface">@@javiSaugar</span>
                     <span class="font-code text-code-sm text-light-secondary dark:text-dark-secondary">DAM + .NET</span>
@@ -120,17 +120,17 @@
                 <div class="lg:col-span-7 flex flex-col gap-gutter-md">
                     <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
                         <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">trophy</span>
-                        <span class="font-label text-label-lg" data-i18n="award_badge">1er Premio · Hackathon Municipal de Alcorcón 2026</span>
+                        <span class="font-label text-label-lg" data-i18n="award_badge">1er Premio · I Hackathon de Alcorcón 2026</span>
                     </div>
 
-                    <h2 id="hackathon-title" class="@h2 text-balance" data-i18n="award_title">Alcorcón Conecta: solución cívica en 48 horas</h2>
+                    <h2 id="hackathon-title" class="@h2 text-balance" data-i18n="award_title">Conecta: la app que ganó el I Hackathon de Alcorcón</h2>
 
                     <p class="@muted text-pretty" data-i18n="award_desc">
-                        Diseñamos y prototipamos una app municipal de reporte y seguimiento de incidencias urbanas con Power Apps, flujos automáticos en Power Automate y backend C# en Azure.
+                        App de eventos y comunidad creada con mi equipo del C.F.P. Juan XXIII, con modo oscuro y modo para daltonismo. Primer premio del jurado entre las propuestas para transformar la ciudad.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-gutter-sm">
-                        @foreach (var tech in new[] { "Power Apps", "Power Automate", "Dataverse", "C# .NET" })
+                        @foreach (var tech in featured.Technologies)
                         {
                             <span class="@chipTech">@tech</span>
                         }
@@ -151,7 +151,7 @@
                     <div class="aspect-video w-full rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
                         @if (!string.IsNullOrWhiteSpace(featured.ImageUrl))
                         {
-                            <img src="@featured.ImageUrl" alt="Interfaz del proyecto ganador @featured.Title" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                            <img src="@featured.ImageUrl" alt="Interfaz del proyecto ganador @featured.Title" class="w-full h-full object-cover" />
                         }
                     </div>
                 </div>
@@ -238,6 +238,12 @@
                                 {
                                     <img src="@p.ImageUrl" alt="@p.Title" loading="lazy" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
                                 }
+                                else
+                                {
+                                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-light-primary-container to-light-secondary-container dark:from-dark-primary-container dark:to-dark-secondary-container" aria-hidden="true">
+                                        <span class="material-symbols-outlined text-light-on-primary-container dark:text-dark-on-primary-container" style="font-size: 64px; font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+                                    </div>
+                                }
                             </div>
                             <div class="p-gutter-lg flex flex-col gap-gutter-md">
                                 <div class="flex flex-wrap gap-gutter-xs">
@@ -267,6 +273,13 @@
                             else
                             {
                                 <span></span>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(p.LinkUrl))
+                            {
+                                <a href="@p.LinkUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+                                    <span>@(p.LinkLabel ?? "Ver más")</span>
+                                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                                </a>
                             }
                             @if (!string.IsNullOrWhiteSpace(p.RepoUrl))
                             {

@@ -1,37 +1,40 @@
 [
   {
-    "slug": "alcorcon-conecta",
-    "title": "Alcorcón Conecta",
-    "summary": "App ciudadana para reportar y resolver incidencias urbanas en tiempo real.",
+    "slug": "conecta",
+    "title": "Conecta",
+    "summary": "App de eventos y comunidad con modo oscuro y modo daltonismo. Primer premio del I Hackathon de Alcorcón.",
     "categories": [
-      "power-platform"
+      "other"
     ],
     "badge": "1er Premio 2026",
     "featured": true,
     "technologies": [
-      "Power Apps",
-      "Dataverse"
+      "Figma",
+      "Diseño accesible"
     ],
-    "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBqEbCq3-QZMU9ogH0Ns4AD-1Wk1mc3dGZRv8WM8bfX0p2lpz9a1u8acQuJ78MjklnuZAoohuI4L_whNX4xp52_xKzbL9nllzxwdQUqPHyMIZyJyBMYN5ISZaT25MdEAB2iP3AAagxh9gtSgzEkhkDiYxKJZ208qomAND83ugiYOg9mN6b83fO1xPK_idee31HiffwvtqHASC27_yc0-YRjRaQ0mL1Tn3zJt_RG1MXPNF3aCEJYdue9Q7xJXZ01MCKftwTS",
-    "repoUrl": "https://github.com/javiSaugar",
+    "imageUrl": "/images/conecta-app.jpg",
     "case": {
-      "category": "Power Platform",
-      "role": "Power Platform & C# Dev",
-      "duration": "48 horas (Hackathon)",
-      "result": "1er Premio Jurado",
-      "mainStack": "Power Apps · .NET",
-      "intro": "Plataforma cívica para que los vecinos de Alcorcón reporten incidencias urbanas en segundos y los equipos municipales las gestionen con trazabilidad automática.",
-      "challengeTitle": "El reto y la arquitectura",
+      "category": "Hackathon · App de eventos",
+      "role": "Equipo Conecta · C.F.P. Juan XXIII",
+      "duration": "I Hackathon de Alcorcón · marzo 2026",
+      "result": "1er Premio · 700 €",
+      "mainStack": "Diseño en Figma",
+      "intro": "Conecta es la app con la que nuestro equipo del C.F.P. Juan XXIII ganó el primer premio del I Hackathon de Alcorcón (Alcorcón.Tech), impulsado por el Ayuntamiento para buscar soluciones a problemas reales de la ciudad.",
+      "challengeTitle": "El reto y la propuesta",
       "challengeParagraphs": [
-        "El Ayuntamiento necesitaba reducir el tiempo entre que un ciudadano detecta una incidencia (farola fundida, acera dañada) y el equipo técnico recibe la orden de trabajo.",
-        "Construimos una Canvas App accesible para el ciudadano, conectada a Dataverse y Power Automate para enrutar automáticamente cada aviso por distrito. Una Azure Function en C# .NET valida duplicados geolocalizados antes de crear el ticket."
+        "El hackathon planteó retos de ciudad inteligente como la movilidad, la gestión de residuos y la soledad no deseada.",
+        "Conecta permite registrarse, ver tus eventos en calendario o en lista, crear eventos, buscar por categorías y etiquetas y conectar con tus amigos.",
+        "El diseño incluye tres variantes de interfaz: modo oscuro, modo para daltonismo (tricromía y protanomalía) y una versión estándar, para que la app sea cómoda para más personas."
       ],
-      "codeFile": "IncidentRouter.cs",
-      "codeLang": "C# .NET 8",
-      "code": "public async Task<RouteResult> AssignDistrictAsync(\n    GeoPoint point, string category)\n{\n    var district = await _geo.ResolveAsync(point);\n    var isDup = await _dataverse.ExistsNearbyAsync(point, 25);\n    return isDup\n        ? RouteResult.Merged(district)\n        : RouteResult.Created(district, category);\n}",
-      "impactTitle": "Lo que marcó la diferencia",
-      "impactText": "En un hackathon de 48 horas no gana solo quien escribe más código: gana quien entiende mejor al usuario y comunica la solución con claridad. Mi experiencia previa en Educación Infantil fue clave para estructurar una demo comprensible para un jurado mixto (técnico y municipal)."
-    }
+      "impactTitle": "Reconocimiento",
+      "impactText": "Según la noticia de AlcorcónHoy, el Ayuntamiento se comprometió a estudiar las propuestas del hackathon para implementarlas y el IMEPE ofreció asesoramiento y acceso a recursos municipales a los finalistas.",
+      "pressUrl": "https://alcorconhoy.com/el-i-hackathon-de-alcorcon-deja-grandes-ideas-para-transformar-la-ciudad",
+      "pressLabel": "Leer la noticia en AlcorcónHoy",
+      "photoUrl": "/images/hackathon-primer-premio.jpg",
+      "photoCaption": "Entrega del primer premio del I Hackathon de Alcorcón al equipo Conecta."
+    },
+    "linkUrl": "https://alcorconhoy.com/el-i-hackathon-de-alcorcon-deja-grandes-ideas-para-transformar-la-ciudad",
+    "linkLabel": "Noticia en AlcorcónHoy"
   },
   {
     "slug": "portal-academico-dam",
@@ -64,19 +67,18 @@
     "repoUrl": "https://github.com/javiSaugar"
   },
   {
-    "slug": "aprobarya",
-    "title": "AprobarYa",
-    "summary": "Flujo inteligente de aprobación de gastos y vacaciones con tarjetas adaptables.",
+    "slug": "red-ayuda-sierra-oeste",
+    "title": "Red de Ayuda Sierra Oeste",
+    "summary": "Plataforma web que pone en contacto a las personas que necesitan ayuda tras los incendios de la Sierra Oeste con quienes quieren ofrecerla. Impulsada junto a Carlos Romero y un grupo de voluntarios.",
     "categories": [
-      "power-platform",
+      "web",
       "other"
     ],
+    "badge": "Voluntariado",
     "technologies": [
-      "Power Automate",
-      "Teams",
-      "SharePoint"
+      "Plataforma web"
     ],
-    "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrCiKZ7iJEMuxcCQl5kc7ygVY1mydrpHiMlz2PBGyjn20Y9bgCX_jZ6EdvWGEoStm6Ezka1FfGZnW0u2KKgaogtTDOVWso1P495p80BBt3McRDQgRM-Hc66QwCbGzzlMbLvNrEzOhl7FTupMYZNuPfRnoLOUp05vkeuukQVWhYBGvwmnydrfUvOx5lKAu0MYwBBddo0Hsb9vjyRu5D6zQICWYkpk05EbMQ4CadVd-YiNgCxK2QRZKoKt7QhN907Vzg",
-    "repoUrl": "https://github.com/javiSaugar"
+    "linkUrl": "https://www.instagram.com/p/DbamrPJDA9G/",
+    "linkLabel": "Publicación de AlcorcónHoy"
   }
 ]

@@ -30,7 +30,7 @@
             {
                 <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">
                     <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">trophy</span>
-                    <span>@Model.Badge · Hackathon Municipal de Alcorcón</span>
+                    <span>@Model.Badge · I Hackathon de Alcorcón</span>
                 </span>
             }
             <span class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-code text-code-sm text-light-primary dark:text-dark-primary">@cs.Category</span>
@@ -48,6 +48,13 @@
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
                 </a>
             }
+            @if (!string.IsNullOrWhiteSpace(cs.PressUrl))
+            {
+                <a href="@cs.PressUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg">
+                    <span>@(cs.PressLabel ?? "Leer la noticia")</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+            }
             @if (!string.IsNullOrWhiteSpace(Model.RepoUrl))
             {
                 <a href="@Model.RepoUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
@@ -60,7 +67,7 @@
         @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
         {
             <div class="aspect-video w-full rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
-                <img src="@Model.ImageUrl" alt="Captura de @Model.Title" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                <img src="@Model.ImageUrl" alt="Captura de @Model.Title" class="w-full h-full object-cover" />
             </div>
         }
     </section>
@@ -83,6 +90,17 @@
                 <p class="@muted">@paragraph</p>
             }
         </article>
+
+        @if (string.IsNullOrWhiteSpace(cs.Code) && !string.IsNullOrWhiteSpace(cs.PhotoUrl))
+        {
+            <figure class="lg:col-span-5 @card overflow-hidden flex flex-col">
+                <img src="@cs.PhotoUrl" alt="@cs.PhotoCaption" loading="lazy" class="w-full object-cover" />
+                @if (!string.IsNullOrWhiteSpace(cs.PhotoCaption))
+                {
+                    <figcaption class="@muted p-gutter-md">@cs.PhotoCaption</figcaption>
+                }
+            </figure>
+        }
 
         @if (!string.IsNullOrWhiteSpace(cs.Code))
         {
