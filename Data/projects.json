@@ -57,12 +57,13 @@
   {
     "slug": "off-side",
     "title": "OFF-Side",
-    "summary": "App para unir a personas distintas y practicar deporte juntas.",
+    "summary": "Mi trabajo final de ciclo (TFC): una app para unir a personas distintas y practicar deporte juntas.",
     "categories": [
       "other"
     ],
     "technologies": [],
-    "icon": "sports_soccer"
+    "imageUrl": "/images/off-side.jpg",
+    "badge": "TFC"
   },
   {
     "slug": "gestor-de-gastos",
@@ -88,6 +89,6 @@
     ],
     "linkUrl": "https://www.instagram.com/p/DbamrPJDA9G/",
     "linkLabel": "Publicación de AlcorcónHoy",
-    "icon": "volunteer_activism"
+    "imageUrl": "/images/red-ayuda.jpg"
   }
 ]
