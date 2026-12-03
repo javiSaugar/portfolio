@@ -2,7 +2,7 @@
   {
     "slug": "conecta",
     "title": "Conecta",
-    "summary": "App de eventos y comunidad con modo oscuro y modo daltonismo. Primer premio del I Hackathon de Alcorcón.",
+    "summary": "La unión de Alcorcón en la palma de tu mano: comunidad deportiva, apoyo a mayores y rutas accesibles. Primer premio del I Hackathon de Alcorcón.",
     "categories": [
       "other"
     ],
@@ -10,7 +10,8 @@
     "featured": true,
     "technologies": [
       "Figma",
-      "Diseño accesible"
+      "Diseño accesible",
+      "App móvil"
     ],
     "imageUrl": "/images/conecta-app.jpg",
     "case": {
@@ -19,22 +20,39 @@
       "duration": "I Hackathon de Alcorcón · marzo 2026",
       "result": "1er Premio · 700 €",
       "mainStack": "Diseño en Figma",
-      "intro": "Conecta es la app con la que nuestro equipo del C.F.P. Juan XXIII ganó el primer premio del I Hackathon de Alcorcón (Alcorcón.Tech), impulsado por el Ayuntamiento para buscar soluciones a problemas reales de la ciudad.",
+      "intro": "Conecta es la app con la que nuestro equipo del C.F.P. Juan XXIII ganó el primer premio del I Hackathon de Alcorcón (Alcorcón.Tech): \"La unión de Alcorcón, en la palma de tu mano\".",
       "challengeTitle": "El reto y la propuesta",
       "challengeParagraphs": [
         "El hackathon planteó retos de ciudad inteligente como la movilidad, la gestión de residuos y la soledad no deseada.",
-        "Conecta permite registrarse, ver tus eventos en calendario o en lista, crear eventos, buscar por categorías y etiquetas y conectar con tus amigos.",
-        "El diseño incluye tres variantes de interfaz: modo oscuro, modo para daltonismo (tricromía y protanomalía) y una versión estándar, para que la app sea cómoda para más personas."
+        "Conecta reúne tres líneas de aplicación: comunidad deportiva (grupos, equipos y entrenamientos), apoyo a mayores (actividades que conectan a jóvenes y mayores) y Alcorcón Accesible (rutas accesibles para facilitar la movilidad).",
+        "La app permite registrarse, ver tus eventos en calendario o en lista, crear y buscar eventos y conectar con amigos. El diseño incluye modo oscuro, modo para daltonismo (tricromía y protanomalía) y una versión estándar."
       ],
       "impactTitle": "Reconocimiento",
       "impactText": "Según la noticia de AlcorcónHoy, el Ayuntamiento se comprometió a estudiar las propuestas del hackathon para implementarlas y el IMEPE ofreció asesoramiento y acceso a recursos municipales a los finalistas.",
       "pressUrl": "https://alcorconhoy.com/el-i-hackathon-de-alcorcon-deja-grandes-ideas-para-transformar-la-ciudad",
       "pressLabel": "Leer la noticia en AlcorcónHoy",
       "photoUrl": "/images/hackathon-primer-premio.jpg",
-      "photoCaption": "Entrega del primer premio del I Hackathon de Alcorcón al equipo Conecta."
+      "photoCaption": "Entrega del primer premio del I Hackathon de Alcorcón al equipo Conecta.",
+      "demoUrl": "https://conecta.lausnchez.es",
+      "demoLabel": "Visitar la web de Conecta",
+      "gallery": [
+        {
+          "url": "/images/conecta-web-inicio.jpg",
+          "alt": "Web de Conecta: La unión de Alcorcón, en la palma de tu mano"
+        },
+        {
+          "url": "/images/conecta-web-apps.jpg",
+          "alt": "Web de Conecta: comunidad deportiva, apoyo a mayores y Alcorcón Accesible"
+        },
+        {
+          "url": "/images/conecta-web-descarga.jpg",
+          "alt": "Web de Conecta: descarga la app"
+        }
+      ]
     },
     "linkUrl": "https://alcorconhoy.com/el-i-hackathon-de-alcorcon-deja-grandes-ideas-para-transformar-la-ciudad",
-    "linkLabel": "Noticia en AlcorcónHoy"
+    "linkLabel": "Noticia en AlcorcónHoy",
+    "logoUrl": "/images/conecta-logo.png"
   },
   {
     "slug": "portal-academico-dam",

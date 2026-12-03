@@ -123,10 +123,15 @@
                         <span class="font-label text-label-lg" data-i18n="award_badge">1er Premio · I Hackathon de Alcorcón 2026</span>
                     </div>
 
+                    @if (!string.IsNullOrWhiteSpace(featured.LogoUrl))
+                    {
+                        <img src="@featured.LogoUrl" alt="Logotipo de @featured.Title" class="h-14 w-auto self-start rounded-md" />
+                    }
+
                     <h2 id="hackathon-title" class="@h2 text-balance" data-i18n="award_title">Conecta: la app que ganó el I Hackathon de Alcorcón</h2>
 
                     <p class="@muted text-pretty" data-i18n="award_desc">
-                        App de eventos y comunidad creada con mi equipo del C.F.P. Juan XXIII, con modo oscuro y modo para daltonismo. Primer premio del jurado entre las propuestas para transformar la ciudad.
+                        La unión de Alcorcón en la palma de tu mano: comunidad deportiva, apoyo a mayores y rutas accesibles. Creada con mi equipo del C.F.P. Juan XXIII, con modo oscuro y modo para daltonismo.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-gutter-sm">
@@ -138,7 +143,14 @@
 
                     @if (featured.Case is not null)
                     {
-                        <div class="pt-gutter-xs">
+                        <div class="pt-gutter-xs flex flex-wrap items-center gap-gutter-lg">
+                            @if (!string.IsNullOrWhiteSpace(featured.Case.DemoUrl))
+                            {
+                                <a href="@featured.Case.DemoUrl" target="_blank" rel="noopener noreferrer" class="@btnPrimary">
+                                    <span>Visitar la web de Conecta</span>
+                                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                                </a>
+                            }
                             <a href="/projects/@featured.Slug" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
                                 <span data-i18n="award_cta">Explorar caso de estudio completo</span>
                                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>

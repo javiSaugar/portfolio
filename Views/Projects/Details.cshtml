@@ -36,6 +36,11 @@
             <span class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-code text-code-sm text-light-primary dark:text-dark-primary">@cs.Category</span>
         </div>
 
+        @if (!string.IsNullOrWhiteSpace(Model.LogoUrl))
+        {
+            <img src="@Model.LogoUrl" alt="Logotipo de @Model.Title" class="h-16 w-auto self-start rounded-md" />
+        }
+
         <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">@Model.Title</h1>
 
         <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">@cs.Intro</p>
@@ -44,7 +49,7 @@
             @if (!string.IsNullOrWhiteSpace(cs.DemoUrl))
             {
                 <a href="@cs.DemoUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg">
-                    <span>Ver demo interactiva</span>
+                    <span>@(cs.DemoLabel ?? "Ver demo interactiva")</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
                 </a>
             }
@@ -113,6 +118,21 @@
             </article>
         }
     </section>
+
+    @if (cs.Gallery.Count > 0)
+    {
+        <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">La web de Conecta</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                @foreach (var g in cs.Gallery)
+                {
+                    <a href="@cs.DemoUrl" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+                        <img src="@g.Url" alt="@g.Alt" loading="lazy" class="w-full aspect-video object-cover" />
+                    </a>
+                }
+            </div>
+        </section>
+    }
 
     @if (!string.IsNullOrWhiteSpace(cs.ImpactText))
     {

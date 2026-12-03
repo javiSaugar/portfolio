@@ -11,6 +11,7 @@ public class Project
     /// <summary>Enlace externo opcional (noticia, publicación...) que se muestra en la tarjeta.</summary>
     public string? LinkUrl { get; set; }
     public string? LinkLabel { get; set; }
+    public string? LogoUrl { get; set; }
     public string? Badge { get; set; }
     public bool Featured { get; set; }
 
@@ -38,10 +39,18 @@ public class CaseStudy
     public string? ImpactTitle { get; set; }
     public string? ImpactText { get; set; }
     public string? DemoUrl { get; set; }
+    public string? DemoLabel { get; set; }
     public string? PressUrl { get; set; }
     public string? PressLabel { get; set; }
     public string? PhotoUrl { get; set; }
     public string? PhotoCaption { get; set; }
+    public List<GalleryImage> Gallery { get; set; } = [];
+}
+
+public class GalleryImage
+{
+    public string Url { get; set; } = "";
+    public string Alt { get; set; } = "";
 }
 
 public record HomeViewModel(IReadOnlyList<Project> Projects, Project? Featured);
