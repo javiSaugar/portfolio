@@ -1,0 +1,120 @@
+@{
+    var title = ViewData["Title"] as string;
+    var fullTitle = string.IsNullOrWhiteSpace(title)
+        ? "JaviSaugar — Power Platform & C# .NET Developer"
+        : $"{title} — JaviSaugar";
+    var description = ViewData["Description"] as string
+        ?? "Portfolio de Javier Saugar, desarrollador Power Platform y C# .NET en Minsait (Madrid). Proyectos, stack, experiencia y contacto.";
+    var path = Context.Request.Path.Value ?? "/";
+    var canonical = "https://javisaugar.com" + (path == "/" ? "" : path);
+    var navItems = new[]
+    {
+        (Href: "/#sobre-mi", Key: "nav_about", Label: "Sobre mí"),
+        (Href: "/#proyectos", Key: "nav_projects", Label: "Proyectos"),
+        (Href: "/#stack", Key: "nav_stack", Label: "Stack"),
+        (Href: "/#experiencia", Key: "nav_exp", Label: "Experiencia"),
+        (Href: "/#contacto", Key: "nav_contact", Label: "Contacto"),
+    };
+    var iconBtn = "inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+    var linkCls = "font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change";
+}
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@fullTitle</title>
+    <meta name="description" content="@description" />
+    <link rel="canonical" href="@canonical" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@canonical" />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="theme-color" content="#0B0F19" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23C0C1FF'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+
+    <script>
+        // Aplica el tema guardado antes de pintar para evitar parpadeos.
+        try { if (localStorage.getItem('theme') === 'light') { document.documentElement.classList.remove('dark'); } } catch (e) { }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="~/js/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Person",
+        "name": "Javier Saugar Maqueda",
+        "url": "https://javisaugar.com",
+        "jobTitle": "Power Platform & C# .NET Developer",
+        "worksFor": { "@@type": "Organization", "name": "Minsait" },
+        "sameAs": [
+            "https://www.linkedin.com/in/javiersaugar12",
+            "https://github.com/javiSaugar"
+        ]
+    }
+    </script>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container dark:selection:bg-dark-primary-container selection:text-light-on-primary-container dark:selection:text-dark-on-primary-container">
+
+    <div class="fixed inset-0 bg-dot-grid pointer-events-none opacity-60" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+            <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+                <span class="font-code text-code-md text-light-primary dark:text-dark-primary">&lt;/&gt;</span>
+                <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">JaviSaugar</span>
+            </a>
+
+            <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+                @foreach (var item in navItems)
+                {
+                    <a href="@item.Href" data-i18n="@item.Key" class="@linkCls">@item.Label</a>
+                }
+            </nav>
+
+            <div class="flex items-center gap-gutter-sm">
+                <button type="button" data-lang-toggle aria-label="Cambiar idioma" class="inline-flex items-center gap-gutter-xs px-3 h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-code text-code-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+                    <span data-lang-label>ES</span>
+                </button>
+
+                <button type="button" data-theme-toggle aria-label="Cambiar modo claro u oscuro" class="@iconBtn">
+                    <span data-theme-icon class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+                </button>
+
+                <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú" class="md:hidden @iconBtn">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-drawer" aria-label="Navegación móvil" class="hidden md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+            @foreach (var item in navItems)
+            {
+                <a href="@item.Href" data-i18n="@item.Key" class="font-label text-label-lg py-1.5 text-light-on-surface dark:text-dark-on-surface">@item.Label</a>
+            }
+        </nav>
+    </header>
+
+    @RenderBody()
+
+    <footer class="relative z-10 border-t border-light-outline-variant dark:border-dark-outline-variant mt-gutter-xl">
+        <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <p class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                © @DateTime.Now.Year JaviSaugar · Madrid · Power Platform &amp; C# .NET
+            </p>
+            <div class="flex items-center gap-gutter-md">
+                <a href="https://www.linkedin.com/in/javiersaugar12" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">LinkedIn</a>
+                <a href="https://github.com/javiSaugar" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

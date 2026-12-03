@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://javisaugar.com/sitemap.xml

@@ -1,0 +1,414 @@
+@model HomeViewModel
+@inject IWebHostEnvironment Env
+@{
+    ViewData["Description"] = "Javier Saugar, desarrollador Power Platform y C# .NET en Minsait (Madrid). Mira mis proyectos, mi stack y cómo contactarme.";
+
+    const string HeroImage = "https://lh3.googleusercontent.com/aida/ALJJyrCKAF5f5Ekn3_FSOXvLSgr8gSs_o3VTNCkuJLa5AktbEkwjuz-xgCJDauAC1vYWJFFT5l6Y-M0qrCooPp6zgwBHy-5pN5EwW1fKddr3N7cKuk3WBNCF235YveqI02_CW42YSOfVc1ovCT2MmFHLLNYVG9QKHi59259vUKaoVGxU03GhxGzxob3c-mY98zCZsVxnbCkCWhEjTzCyQuTjL_bmfnqGpxNytEXN_dxaVtdw6hCiqp-p";
+
+    var hasCv = System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath, "cv", "CV_Javier_Saugar.pdf"));
+    var status = TempData["ContactStatus"] as string;
+    var contactError = TempData["ContactError"] as string;
+
+    // Clases reutilizadas (tokens del sistema de diseño)
+    var card = "rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant";
+    var eyebrow = "font-code text-code-sm text-light-primary dark:text-dark-primary";
+    var h2 = "font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface";
+    var chipTech = "px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-code text-code-sm text-light-primary dark:text-dark-primary";
+    var chipStack = "px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-code text-code-sm text-light-on-surface dark:text-dark-on-surface";
+    var btnPrimary = "inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+    var btnTonal = "inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+    var btnOutline = "inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+    var input = "w-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none";
+    var label = "font-label text-label-lg text-light-on-surface dark:text-dark-on-surface";
+    var muted = "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant";
+
+    var aboutTimeline = new[]
+    {
+        (Icon: "diversity_3", Wrap: "bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant", IconCls: "text-light-secondary dark:text-dark-secondary", Title: "Educación Infantil", Text: "Pedagogía, escucha activa y comunicación."),
+        (Icon: "school", Wrap: "bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant", IconCls: "text-light-primary dark:text-dark-primary", Title: "Técnico Superior en DAM", Text: "Base sólida en C#, .NET, SQL y arquitectura."),
+        (Icon: "work", Wrap: "bg-light-primary-container dark:bg-dark-primary-container", IconCls: "text-light-on-primary-container dark:text-dark-on-primary-container", Title: "Minsait (Madrid)", Text: "Prácticas e incorporación al equipo en Power Platform & .NET."),
+    };
+
+    var stackGroups = new[]
+    {
+        (Icon: "bolt", IconCls: "text-light-primary dark:text-dark-primary", Title: "Microsoft Power Platform", Items: new[] { "Power Apps", "Power Automate", "Dataverse", "SharePoint" }),
+        (Icon: "deployed_code", IconCls: "text-light-secondary dark:text-dark-secondary", Title: "Ecosistema C# & .NET", Items: new[] { "C#", ".NET 8", "ASP.NET MVC", "Razor Pages" }),
+        (Icon: "database", IconCls: "text-light-primary dark:text-dark-primary", Title: "Datos & Flujo de trabajo", Items: new[] { "SQL Server", "Git / GitHub", "Azure DevOps", "REST APIs" }),
+    };
+
+    var career = new[]
+    {
+        (Dot: "bg-light-secondary dark:bg-dark-secondary", DateCls: "text-light-secondary dark:text-dark-secondary", Title: "Desarrollador Power Platform & C# .NET · Minsait", Date: "Jun 2026 — Actualidad · Madrid", Text: "Incorporado al equipo tras las prácticas. Desarrollo de aplicaciones de negocio en Power Apps, automatización de procesos con Power Automate e integraciones con servicios .NET."),
+        (Dot: "bg-light-primary dark:bg-dark-primary", DateCls: "text-light-primary dark:text-dark-primary", Title: "Prácticas de Desarrollo (FCT) · Minsait", Date: "Mar — Jun 2026 · Madrid", Text: "Inmersión en metodologías ágiles, control de versiones con Git y desarrollo de módulos internos en el ecosistema Microsoft."),
+        (Dot: "bg-light-outline dark:bg-dark-outline", DateCls: "text-light-on-surface-variant dark:text-dark-on-surface-variant", Title: "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)", Date: "2024 — 2026 · C.F.P. Juan XXIII", Text: "Formación técnica en programación orientada a objetos (C#, Java), bases de datos relacionales (SQL) y desarrollo web y móvil."),
+        (Dot: "bg-light-outline-variant dark:bg-dark-outline-variant", DateCls: "text-light-on-surface-variant dark:text-dark-on-surface-variant", Title: "Educación Infantil", Date: "Etapa anterior", Text: "Experiencia directa en comunicación asertiva, coordinación de grupos y resolución creativa de imprevistos."),
+    };
+
+    var filters = new[]
+    {
+        (Value: "all", Label: "Todos"),
+        (Value: "power-platform", Label: "Power Platform"),
+        (Value: "web", Label: "Web"),
+        (Value: "desktop", Label: "Escritorio / C#"),
+        (Value: "other", Label: "Otros"),
+    };
+    var chipOn = "bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container";
+    var chipOff = "bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary";
+}
+
+<main class="relative z-10 max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+    <!-- 1. HERO -->
+    <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-gutter-md">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">terminal</span>
+                <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="hero_badge">Minsait · Madrid · Disponible para retos</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+                <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Javier Saugar</h1>
+                <p class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Power Platform &amp; C# Developer</p>
+            </div>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-i18n="hero_pitch">
+                Desarrollo soluciones empresariales con Microsoft Power Platform y C# .NET en Minsait. Vengo de la Educación Infantil: convierto problemas reales en software claro, empático y mantenible.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="#proyectos" class="@btnPrimary">
+                    <span data-i18n="cta_projects">Ver proyectos</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+                </a>
+
+                @if (hasCv)
+                {
+                    <a href="/cv/CV_Javier_Saugar.pdf" download class="@btnTonal">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                        <span data-i18n="cta_cv">Descargar CV</span>
+                    </a>
+                }
+
+                <a href="https://www.linkedin.com/in/javiersaugar12" target="_blank" rel="noopener noreferrer" class="@btnOutline">
+                    <span class="font-code text-code-sm text-light-primary dark:text-dark-primary">in</span>
+                    <span>LinkedIn</span>
+                </a>
+
+                <a href="https://github.com/javiSaugar" target="_blank" rel="noopener noreferrer" class="@btnOutline">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="relative w-72 h-72 rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="@HeroImage" alt="Retrato de Javier Saugar, desarrollador Power Platform y C# .NET" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-md bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                    <span class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface">@@javiSaugar</span>
+                    <span class="font-code text-code-sm text-light-secondary dark:text-dark-secondary">DAM + .NET</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DESTACADO: HACKATHON -->
+    @if (Model.Featured is { } featured)
+    {
+        <section aria-labelledby="hackathon-title">
+            <article class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-secondary dark:border-dark-secondary p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+                <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                    <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">trophy</span>
+                        <span class="font-label text-label-lg" data-i18n="award_badge">1er Premio · Hackathon Municipal de Alcorcón 2026</span>
+                    </div>
+
+                    <h2 id="hackathon-title" class="@h2 text-balance" data-i18n="award_title">Alcorcón Conecta: solución cívica en 48 horas</h2>
+
+                    <p class="@muted text-pretty" data-i18n="award_desc">
+                        Diseñamos y prototipamos una app municipal de reporte y seguimiento de incidencias urbanas con Power Apps, flujos automáticos en Power Automate y backend C# en Azure.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                        @foreach (var tech in new[] { "Power Apps", "Power Automate", "Dataverse", "C# .NET" })
+                        {
+                            <span class="@chipTech">@tech</span>
+                        }
+                    </div>
+
+                    @if (featured.Case is not null)
+                    {
+                        <div class="pt-gutter-xs">
+                            <a href="/projects/@featured.Slug" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+                                <span data-i18n="award_cta">Explorar caso de estudio completo</span>
+                                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="aspect-video w-full rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+                        @if (!string.IsNullOrWhiteSpace(featured.ImageUrl))
+                        {
+                            <img src="@featured.ImageUrl" alt="Interfaz del proyecto ganador @featured.Title" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                        }
+                    </div>
+                </div>
+            </article>
+        </section>
+    }
+
+    <!-- 3. SOBRE MÍ -->
+    <section id="sobre-mi" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col gap-gutter-xs">
+            <span class="@eyebrow">01 // SOBRE MÍ</span>
+            <h2 class="@h2" data-i18n="about_heading">De educador infantil a desarrollador de software</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <article class="lg:col-span-7 @card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                    <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Mi ventaja diferencial no está solo en el código</h3>
+                    <p class="@muted text-pretty">
+                        Antes de programar trabajé en Educación Infantil. Esa etapa me enseñó a escuchar de verdad a quien tiene un problema, explicar conceptos complejos sin tecnicismos y mantener la calma cuando el equipo necesita coordinación.
+                    </p>
+                    <p class="@muted text-pretty">
+                        Tras cursar DAM y realizar mis prácticas en Minsait, hoy formo parte del equipo desarrollando aplicaciones empresariales con Power Platform y C# .NET.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                    @foreach (var skill in new[] { "Comunicación clara", "Empatía con usuario final", "Trabajo en equipo" })
+                    {
+                        <span class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">@skill</span>
+                    }
+                </div>
+            </article>
+
+            <article class="lg:col-span-5 @card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Mi recorrido</h3>
+                <ol class="flex flex-col gap-gutter-md">
+                    @foreach (var step in aboutTimeline)
+                    {
+                        <li class="flex items-start gap-gutter-md">
+                            <span class="w-8 h-8 rounded-full @step.Wrap flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-title-md @step.IconCls" aria-hidden="true">@step.Icon</span>
+                            </span>
+                            <div>
+                                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">@step.Title</p>
+                                <p class="@muted">@step.Text</p>
+                            </div>
+                        </li>
+                    }
+                </ol>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. PROYECTOS -->
+    <section id="proyectos" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+                <span class="@eyebrow">02 // PROYECTOS</span>
+                <h2 class="@h2" data-i18n="projects_heading">Proyectos seleccionados</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar proyectos por categoría">
+                @foreach (var f in filters)
+                {
+                    var active = f.Value == "all";
+                    <button type="button" data-filter="@f.Value" aria-pressed="@(active ? "true" : "false")" class="filter-chip inline-flex items-center px-gutter-md py-2 rounded-full font-label text-label-lg transition-colors duration-state-change @(active ? chipOn : chipOff)">@f.Label</button>
+                }
+            </div>
+        </div>
+
+        @if (Model.Projects.Count == 0)
+        {
+            <p class="@muted">Aún no hay proyectos. Añádelos en <code>Data/projects.json</code>.</p>
+        }
+        else
+        {
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+                @foreach (var p in Model.Projects)
+                {
+                    <article data-category="@(string.Join(" ", p.Categories))" class="project-card rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-light-primary dark:hover:border-dark-primary">
+                        <div>
+                            <div class="aspect-video w-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                @if (!string.IsNullOrWhiteSpace(p.ImageUrl))
+                                {
+                                    <img src="@p.ImageUrl" alt="@p.Title" loading="lazy" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                                }
+                            </div>
+                            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                                <div class="flex flex-wrap gap-gutter-xs">
+                                    @if (!string.IsNullOrWhiteSpace(p.Badge))
+                                    {
+                                        <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-code text-code-sm">@p.Badge</span>
+                                    }
+                                    @foreach (var tech in p.Technologies)
+                                    {
+                                        <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-code text-code-sm">@tech</span>
+                                    }
+                                </div>
+                                <header class="flex flex-col gap-gutter-xs">
+                                    <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">@p.Title</h3>
+                                    <p class="@muted">@p.Summary</p>
+                                </header>
+                            </div>
+                        </div>
+                        <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+                            @if (p.Case is not null)
+                            {
+                                <a href="/projects/@p.Slug" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+                                    <span>Ver caso</span>
+                                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <span></span>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(p.RepoUrl))
+                            {
+                                <a href="@p.RepoUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-code text-code-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                                    <span>Código</span>
+                                </a>
+                            }
+                        </footer>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <!-- 5. STACK -->
+    <section id="stack" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col gap-gutter-xs">
+            <span class="@eyebrow">03 // STACK TECNOLÓGICO</span>
+            <h2 class="@h2" data-i18n="stack_heading">Herramientas con las que construyo</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            @foreach (var g in stackGroups)
+            {
+                <article class="@card p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                        <span class="material-symbols-outlined text-headline-md @g.IconCls" aria-hidden="true">@g.Icon</span>
+                        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">@g.Title</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-gutter-sm">
+                        @foreach (var item in g.Items)
+                        {
+                            <span class="@chipStack">@item</span>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <!-- 6. EXPERIENCIA Y FORMACIÓN -->
+    <section id="experiencia" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col gap-gutter-xs">
+            <span class="@eyebrow">04 // TRAYECTORIA</span>
+            <h2 class="@h2" data-i18n="exp_heading">Experiencia y formación</h2>
+        </div>
+
+        <ol class="relative border-l border-light-outline-variant dark:border-dark-outline-variant pl-gutter-lg flex flex-col gap-gutter-lg">
+            @foreach (var c in career)
+            {
+                <li class="relative">
+                    <span class="absolute -left-8 top-1.5 w-3 h-3 rounded-full @c.Dot ring-4 ring-light-background dark:ring-dark-background"></span>
+                    <div class="@card p-gutter-lg flex flex-col gap-gutter-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">@c.Title</h3>
+                            <span class="font-code text-code-sm @c.DateCls">@c.Date</span>
+                        </div>
+                        <p class="@muted">@c.Text</p>
+                    </div>
+                </li>
+            }
+        </ol>
+    </section>
+
+    <!-- 7. CONTACTO -->
+    <section id="contacto" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col gap-gutter-xs">
+            <span class="@eyebrow">05 // CONTACTO</span>
+            <h2 class="@h2" data-i18n="contact_heading">¿Hablamos de tu próximo proyecto?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <form method="post" action="/contact" class="lg:col-span-7 @card p-gutter-lg flex flex-col gap-gutter-md">
+                @Html.AntiForgeryToken()
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <label class="flex flex-col gap-gutter-xs">
+                        <span class="@label">Nombre</span>
+                        <input type="text" name="Name" required maxlength="80" autocomplete="name" placeholder="Tu nombre o empresa" class="@input" />
+                    </label>
+                    <label class="flex flex-col gap-gutter-xs">
+                        <span class="@label">Email</span>
+                        <input type="email" name="Email" required maxlength="120" autocomplete="email" placeholder="tu@@empresa.com" class="@input" />
+                    </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs">
+                    <span class="@label">Mensaje</span>
+                    <textarea name="Message" rows="4" required minlength="10" maxlength="4000" placeholder="Cuéntame sobre la vacante, el equipo o el reto técnico..." class="@input"></textarea>
+                </label>
+
+                <div class="hp" aria-hidden="true">
+                    <label>No rellenes este campo <input type="text" name="Website" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                    <button type="submit" class="@btnPrimary">
+                        <span data-i18n="cta_send">Enviar mensaje</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                    </button>
+
+                    @if (status == "ok")
+                    {
+                        <p class="font-label text-label-lg text-success" role="status">¡Mensaje enviado! Te responderé muy pronto.</p>
+                    }
+                    else if (status == "invalid")
+                    {
+                        <p class="font-label text-label-lg text-light-error dark:text-dark-error" role="alert">@contactError</p>
+                    }
+                    else if (status == "error")
+                    {
+                        <p class="font-label text-label-lg text-light-error dark:text-dark-error" role="alert">No he podido enviarlo ahora mismo. Escríbeme por LinkedIn y lo vemos por ahí.</p>
+                    }
+                </div>
+            </form>
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md justify-between">
+                <a href="https://www.linkedin.com/in/javiersaugar12" target="_blank" rel="noopener noreferrer" class="@card p-gutter-lg flex items-center justify-between hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <span class="@eyebrow">LinkedIn</span>
+                        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">/in/javiersaugar12</span>
+                    </div>
+                    <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_outward</span>
+                </a>
+
+                <a href="https://github.com/javiSaugar" target="_blank" rel="noopener noreferrer" class="@card p-gutter-lg flex items-center justify-between hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <span class="@eyebrow">GitHub</span>
+                        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">@@javiSaugar</span>
+                    </div>
+                    <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_outward</span>
+                </a>
+
+                <div class="@card p-gutter-lg flex items-center justify-between">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-code text-code-sm text-light-secondary dark:text-dark-secondary">Ubicación</span>
+                        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Madrid, España</span>
+                    </div>
+                    <span class="material-symbols-outlined text-title-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">location_on</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>

@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "alcorcon-conecta",
+    "title": "Alcorcón Conecta",
+    "summary": "App ciudadana para reportar y resolver incidencias urbanas en tiempo real.",
+    "categories": [
+      "power-platform"
+    ],
+    "badge": "1er Premio 2026",
+    "featured": true,
+    "technologies": [
+      "Power Apps",
+      "Dataverse"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBqEbCq3-QZMU9ogH0Ns4AD-1Wk1mc3dGZRv8WM8bfX0p2lpz9a1u8acQuJ78MjklnuZAoohuI4L_whNX4xp52_xKzbL9nllzxwdQUqPHyMIZyJyBMYN5ISZaT25MdEAB2iP3AAagxh9gtSgzEkhkDiYxKJZ208qomAND83ugiYOg9mN6b83fO1xPK_idee31HiffwvtqHASC27_yc0-YRjRaQ0mL1Tn3zJt_RG1MXPNF3aCEJYdue9Q7xJXZ01MCKftwTS",
+    "repoUrl": "https://github.com/javiSaugar",
+    "case": {
+      "category": "Power Platform",
+      "role": "Power Platform & C# Dev",
+      "duration": "48 horas (Hackathon)",
+      "result": "1er Premio Jurado",
+      "mainStack": "Power Apps · .NET",
+      "intro": "Plataforma cívica para que los vecinos de Alcorcón reporten incidencias urbanas en segundos y los equipos municipales las gestionen con trazabilidad automática.",
+      "challengeTitle": "El reto y la arquitectura",
+      "challengeParagraphs": [
+        "El Ayuntamiento necesitaba reducir el tiempo entre que un ciudadano detecta una incidencia (farola fundida, acera dañada) y el equipo técnico recibe la orden de trabajo.",
+        "Construimos una Canvas App accesible para el ciudadano, conectada a Dataverse y Power Automate para enrutar automáticamente cada aviso por distrito. Una Azure Function en C# .NET valida duplicados geolocalizados antes de crear el ticket."
+      ],
+      "codeFile": "IncidentRouter.cs",
+      "codeLang": "C# .NET 8",
+      "code": "public async Task<RouteResult> AssignDistrictAsync(\n    GeoPoint point, string category)\n{\n    var district = await _geo.ResolveAsync(point);\n    var isDup = await _dataverse.ExistsNearbyAsync(point, 25);\n    return isDup\n        ? RouteResult.Merged(district)\n        : RouteResult.Created(district, category);\n}",
+      "impactTitle": "Lo que marcó la diferencia",
+      "impactText": "En un hackathon de 48 horas no gana solo quien escribe más código: gana quien entiende mejor al usuario y comunica la solución con claridad. Mi experiencia previa en Educación Infantil fue clave para estructurar una demo comprensible para un jurado mixto (técnico y municipal)."
+    }
+  },
+  {
+    "slug": "portal-academico-dam",
+    "title": "Portal Académico DAM",
+    "summary": "Plataforma web para seguimiento de prácticas FCT, entregas y tutorías.",
+    "categories": [
+      "web"
+    ],
+    "technologies": [
+      "ASP.NET MVC",
+      "Razor",
+      "SQL Server"
+    ],
+    "imageUrl": "/images/portal-academico.jpg",
+    "repoUrl": "https://github.com/javiSaugar"
+  },
+  {
+    "slug": "syncflow-net",
+    "title": "SyncFlow .NET",
+    "summary": "Herramienta de escritorio para auditar logs y validar soluciones Power Platform.",
+    "categories": [
+      "desktop"
+    ],
+    "technologies": [
+      "C# .NET 8",
+      "WPF",
+      "JSON"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDtvZuRAqgdZQf4vhVze3tH1h8nsp_xUHBePzhpnDYK_LjNkXdY2FQWifabasXbBBvHRxjfcT2mgxWNL2ycdCoI3IWod6Qz2pjmM9cjjB9MINUKiQ-6p0R2227V1e8AJ-dl2rhY6A-LBdfBZKiYDxFN5lHz_wesmueBOdW6kemtKC7O9Njr6BfFim0dPMX8kOAayaWE94gijnV8CeAIE4AZsSqZJlSgMXvyb4Im5NxaIRTxuvZED8PYfKUDaKE6yPc",
+    "repoUrl": "https://github.com/javiSaugar"
+  },
+  {
+    "slug": "aprobarya",
+    "title": "AprobarYa",
+    "summary": "Flujo inteligente de aprobación de gastos y vacaciones con tarjetas adaptables.",
+    "categories": [
+      "power-platform",
+      "other"
+    ],
+    "technologies": [
+      "Power Automate",
+      "Teams",
+      "SharePoint"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrCiKZ7iJEMuxcCQl5kc7ygVY1mydrpHiMlz2PBGyjn20Y9bgCX_jZ6EdvWGEoStm6Ezka1FfGZnW0u2KKgaogtTDOVWso1P495p80BBt3McRDQgRM-Hc66QwCbGzzlMbLvNrEzOhl7FTupMYZNuPfRnoLOUp05vkeuukQVWhYBGvwmnydrfUvOx5lKAu0MYwBBddo0Hsb9vjyRu5D6zQICWYkpk05EbMQ4CadVd-YiNgCxK2QRZKoKt7QhN907Vzg",
+    "repoUrl": "https://github.com/javiSaugar"
+  }
+]

@@ -1,0 +1,18 @@
+@model int
+@{
+    ViewData["Title"] = Model == 404 ? "Página no encontrada" : "Algo ha fallado";
+    ViewData["Description"] = "Ha ocurrido un error.";
+}
+
+<main class="relative z-10 max-w-3xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-lg">
+    <span class="font-code text-code-sm text-light-primary dark:text-dark-primary">ERROR @Model</span>
+    <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface">
+        @(Model == 404 ? "Esta página no existe" : "Algo ha fallado")
+    </h1>
+    <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+        @(Model == 404
+            ? "Puede que el enlace esté mal escrito o que la página se haya movido."
+            : "Ha ocurrido un problema por mi parte. Inténtalo de nuevo en unos minutos.")
+    </p>
+    <a href="/" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg">Volver al inicio</a>
+</main>

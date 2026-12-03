@@ -1,0 +1,107 @@
+@model Project
+@{
+    var cs = Model.Case!;
+    ViewData["Title"] = Model.Title;
+    ViewData["Description"] = cs.Intro;
+
+    var card = "rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant";
+    var muted = "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty";
+    var meta = new[]
+    {
+        (Label: "Rol", Value: cs.Role, Cls: "text-light-on-surface dark:text-dark-on-surface"),
+        (Label: "Duración", Value: cs.Duration, Cls: "text-light-on-surface dark:text-dark-on-surface"),
+        (Label: "Resultado", Value: cs.Result, Cls: "text-light-secondary dark:text-dark-secondary"),
+        (Label: "Stack principal", Value: cs.MainStack, Cls: "text-light-primary dark:text-dark-primary"),
+    };
+}
+
+<main class="relative z-10 max-w-5xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <div>
+        <a href="/#proyectos" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Volver a proyectos</span>
+        </a>
+    </div>
+
+    <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+            @if (!string.IsNullOrWhiteSpace(Model.Badge))
+            {
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">trophy</span>
+                    <span>@Model.Badge · Hackathon Municipal de Alcorcón</span>
+                </span>
+            }
+            <span class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-code text-code-sm text-light-primary dark:text-dark-primary">@cs.Category</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">@Model.Title</h1>
+
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">@cs.Intro</p>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+            @if (!string.IsNullOrWhiteSpace(cs.DemoUrl))
+            {
+                <a href="@cs.DemoUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg">
+                    <span>Ver demo interactiva</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.RepoUrl))
+            {
+                <a href="@Model.RepoUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                    <span>Ver código en GitHub</span>
+                </a>
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <div class="aspect-video w-full rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+                <img src="@Model.ImageUrl" alt="Captura de @Model.Title" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+        }
+    </section>
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        @foreach (var m in meta)
+        {
+            <div class="@card p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@m.Label</span>
+                <span class="font-headline text-title-md @m.Cls">@m.Value</span>
+            </div>
+        }
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <article class="lg:col-span-7 @card p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">@cs.ChallengeTitle</h2>
+            @foreach (var paragraph in cs.ChallengeParagraphs)
+            {
+                <p class="@muted">@paragraph</p>
+            }
+        </article>
+
+        @if (!string.IsNullOrWhiteSpace(cs.Code))
+        {
+            <article class="lg:col-span-5 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md min-w-0">
+                <div class="flex items-center justify-between">
+                    <span class="font-code text-code-sm text-light-primary dark:text-dark-primary">@cs.CodeFile</span>
+                    <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@cs.CodeLang</span>
+                </div>
+                <pre class="font-code text-code-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto leading-relaxed"><code>@cs.Code</code></pre>
+            </article>
+        }
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(cs.ImpactText))
+    {
+        <section class="@card p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">@cs.ImpactTitle</h2>
+            <p class="@muted">@cs.ImpactText</p>
+        </section>
+    }
+
+</main>
