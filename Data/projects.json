@@ -13,7 +13,7 @@
       "Diseño accesible",
       "App móvil"
     ],
-    "imageUrl": "/images/conecta-app.jpg",
+    "imageUrl": "/images/conecta-portada.jpg",
     "case": {
       "category": "Hackathon · App de eventos",
       "role": "Equipo Conecta · C.F.P. Juan XXIII",
@@ -25,7 +25,7 @@
       "challengeParagraphs": [
         "El hackathon planteó retos de ciudad inteligente como la movilidad, la gestión de residuos y la soledad no deseada.",
         "Conecta reúne tres líneas de aplicación: comunidad deportiva (grupos, equipos y entrenamientos), apoyo a mayores (actividades que conectan a jóvenes y mayores) y Alcorcón Accesible (rutas accesibles para facilitar la movilidad).",
-        "La app permite registrarse, ver tus eventos en calendario o en lista, crear y buscar eventos y conectar con amigos. El diseño incluye modo oscuro, modo para daltonismo (tricromía y protanomalía) y una versión estándar."
+        "En el prototipo en Figma, la app permite registrarse, ver tus eventos en calendario o en lista, crear y buscar eventos y conectar con amigos. El diseño incluye modo oscuro, modo para daltonismo (tricromía y protanomalía) y una versión estándar."
       ],
       "impactTitle": "Reconocimiento",
       "impactText": "Según la noticia de AlcorcónHoy, el Ayuntamiento se comprometió a estudiar las propuestas del hackathon para implementarlas y el IMEPE ofreció asesoramiento y acceso a recursos municipales a los finalistas.",
@@ -51,8 +51,7 @@
       ]
     },
     "linkUrl": "https://alcorconhoy.com/el-i-hackathon-de-alcorcon-deja-grandes-ideas-para-transformar-la-ciudad",
-    "linkLabel": "Noticia en AlcorcónHoy",
-    "logoUrl": "/images/conecta-logo.png"
+    "linkLabel": "Noticia en AlcorcónHoy"
   },
   {
     "slug": "off-side",
