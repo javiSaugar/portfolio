@@ -12,6 +12,9 @@ public class Project
     public string? LinkUrl { get; set; }
     public string? LinkLabel { get; set; }
     public string? LogoUrl { get; set; }
+
+    /// <summary>Icono de Material Symbols para la tarjeta cuando no hay imagen.</summary>
+    public string? Icon { get; set; }
     public string? Badge { get; set; }
     public bool Featured { get; set; }
 

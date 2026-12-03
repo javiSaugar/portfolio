@@ -35,11 +35,11 @@ Todo está en `Data/projects.json`. Cada proyecto:
 | `featured` | `true` para que salga como destacado bajo el hero. |
 | `case` | Opcional. Si existe, la tarjeta enlaza a una página de caso de estudio. |
 
-> **Revisa el contenido.** Conecta y Red de Ayuda Sierra Oeste usan datos verificables (fotos, noticia de AlcorcónHoy y publicación de Instagram). Portal Académico DAM y SyncFlow .NET siguen siendo ejemplos del diseño: sustitúyelos por proyectos reales o bórralos.
+> **Revisa el contenido.** Conecta y Red de Ayuda Sierra Oeste usan datos verificables (fotos, noticia de AlcorcónHoy y publicación de Instagram). OFF-Side y Gestor de gastos tienen una descripción mínima: amplía sus textos y tecnologías en `Data/projects.json`.
 
 ## Imágenes
 
-Las fotos de Javier, de Conecta y del premio están en `wwwroot/images/`. La imagen de SyncFlow sigue apuntando a una URL del diseño (`googleusercontent.com`) que puede caducar: sustitúyela o quita el proyecto.
+Las fotos de Javier, de Conecta y del premio están en `wwwroot/images/`. Los proyectos sin imagen muestran un icono (campo `icon`).
 
 ## CV
 

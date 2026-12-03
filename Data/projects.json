@@ -55,34 +55,24 @@
     "logoUrl": "/images/conecta-logo.png"
   },
   {
-    "slug": "portal-academico-dam",
-    "title": "Portal Académico DAM",
-    "summary": "Plataforma web para seguimiento de prácticas FCT, entregas y tutorías.",
+    "slug": "off-side",
+    "title": "OFF-Side",
+    "summary": "App para unir a personas distintas y practicar deporte juntas.",
     "categories": [
-      "web"
+      "other"
     ],
-    "technologies": [
-      "ASP.NET MVC",
-      "Razor",
-      "SQL Server"
-    ],
-    "imageUrl": "/images/portal-academico.jpg",
-    "repoUrl": "https://github.com/javiSaugar"
+    "technologies": [],
+    "icon": "sports_soccer"
   },
   {
-    "slug": "syncflow-net",
-    "title": "SyncFlow .NET",
-    "summary": "Herramienta de escritorio para auditar logs y validar soluciones Power Platform.",
+    "slug": "gestor-de-gastos",
+    "title": "Gestor de gastos",
+    "summary": "Aplicación para gestionar y controlar tus gastos.",
     "categories": [
-      "desktop"
+      "other"
     ],
-    "technologies": [
-      "C# .NET 8",
-      "WPF",
-      "JSON"
-    ],
-    "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDtvZuRAqgdZQf4vhVze3tH1h8nsp_xUHBePzhpnDYK_LjNkXdY2FQWifabasXbBBvHRxjfcT2mgxWNL2ycdCoI3IWod6Qz2pjmM9cjjB9MINUKiQ-6p0R2227V1e8AJ-dl2rhY6A-LBdfBZKiYDxFN5lHz_wesmueBOdW6kemtKC7O9Njr6BfFim0dPMX8kOAayaWE94gijnV8CeAIE4AZsSqZJlSgMXvyb4Im5NxaIRTxuvZED8PYfKUDaKE6yPc",
-    "repoUrl": "https://github.com/javiSaugar"
+    "technologies": [],
+    "icon": "account_balance_wallet"
   },
   {
     "slug": "red-ayuda-sierra-oeste",
@@ -97,6 +87,7 @@
       "Plataforma web"
     ],
     "linkUrl": "https://www.instagram.com/p/DbamrPJDA9G/",
-    "linkLabel": "Publicación de AlcorcónHoy"
+    "linkLabel": "Publicación de AlcorcónHoy",
+    "icon": "volunteer_activism"
   }
 ]
